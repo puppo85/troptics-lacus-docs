@@ -457,6 +457,12 @@ colors, so the plots need no legend that would cover the curves.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.viewer.Viewer.set_colors">
+<span class="sig-name descname"><span class="pre">set_colors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">counts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.viewer.Viewer.set_colors" title="Link to this definition">¶</a></dt>
+<dd><p>Choose the color maps by their names, as they were the last time; unknown names change nothing.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="troptics_lacus.gui.viewer.Viewer.automatic_colors">
 <span class="sig-name descname"><span class="pre">automatic_colors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.viewer.Viewer.automatic_colors" title="Link to this definition">¶</a></dt>
 <dd><p>Forget the colors that were chosen on the color bar.</p>
@@ -614,10 +620,10 @@ colors, so the plots need no legend that would cover the curves.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="troptics_lacus.gui.decompose.draw_map">
-<span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.decompose.</span></span><span class="sig-name descname"><span class="pre">draw_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar" title="troptics_lacus.gui.colorbar.ColorBar"><span class="pre">ColorBar</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cuts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="api.html#troptics_lacus.cuts.Cuts" title="troptics_lacus.cuts.Cuts"><span class="pre">Cuts</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.decompose.draw_map" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.decompose.</span></span><span class="sig-name descname"><span class="pre">draw_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar" title="troptics_lacus.gui.colorbar.ColorBar"><span class="pre">ColorBar</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cuts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="api.html#troptics_lacus.cuts.Cuts" title="troptics_lacus.cuts.Cuts"><span class="pre">Cuts</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">signal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">levels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'blue</span> <span class="pre">white</span> <span class="pre">red'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.decompose.draw_map" title="Link to this definition">¶</a></dt>
 <dd><p>Draw <code class="docutils literal notranslate"><span class="pre">signal</span></code> (delay, pixel) in place of the signal of <code class="docutils literal notranslate"><span class="pre">cuts</span></code>, with the colors of the data of <code class="docutils literal notranslate"><span class="pre">cuts</span></code>.</p>
 <p>So a rebuilt or fitted map and its residual can be compared with what they were taken from. <code class="docutils literal notranslate"><span class="pre">levels</span></code>: first
-and last color as chosen on the color bar; None: those of the data.</p>
+and last color as chosen on the color bar; None: those of the data. <code class="docutils literal notranslate"><span class="pre">colors</span></code>: the name of the color map.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -877,6 +883,83 @@ stored numbers would be drawn on other data.</p>
 
 </dd></dl>
 
+<p id="module-troptics_lacus.gui.menus">The menu bar: at the top of the screen on macOS, at the top of the window on Windows.</p>
+<p>A new window for the menu bar is one more line in <code class="docutils literal notranslate"><span class="pre">WINDOWS</span></code>; see <code class="docutils literal notranslate"><span class="pre">MenuWindow</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.AboutWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.menus.</span></span><span class="sig-name descname"><span class="pre">AboutWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.menus.AboutWindow" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QDialog</span></code></p>
+<p>What the program is, and the versions that one is asked for when a bug is reported.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.AboutWindow.versions_text">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">versions_text</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#troptics_lacus.gui.menus.AboutWindow.versions_text" title="Link to this definition">¶</a></dt>
+<dd><p>One line per package, then where the event log is written.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.MenuWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.menus.</span></span><span class="sig-name descname"><span class="pre">MenuWindow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">menu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">PySide6.QtWidgets.QWidget</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PySide6.QtWidgets.QWidget</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PySide6.QtGui.QAction.MenuRole</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">PySide6.QtGui.QAction.MenuRole.NoRole</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.menus.MenuWindow" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One window that a line of the menu bar opens. It is built when it is first asked for, and then kept.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.MenuWindow.menu">
+<span class="sig-name descname"><span class="pre">menu</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#troptics_lacus.gui.menus.MenuWindow.menu" title="Link to this definition">¶</a></dt>
+<dd><p>the menu that lists it, such as “Help”; a new name makes a new menu</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.MenuWindow.title">
+<span class="sig-name descname"><span class="pre">title</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#troptics_lacus.gui.menus.MenuWindow.title" title="Link to this definition">¶</a></dt>
+<dd><p>its line in the menu</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.MenuWindow.make">
+<span class="sig-name descname"><span class="pre">make</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">PySide6.QtWidgets.QWidget</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">PySide6.QtWidgets.QWidget</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#troptics_lacus.gui.menus.MenuWindow.make" title="Link to this definition">¶</a></dt>
+<dd><p>builds the window; gets the main window as parent</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.MenuWindow.role">
+<span class="sig-name descname"><span class="pre">role</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">PySide6.QtGui.QAction.MenuRole</span></span><a class="headerlink" href="#troptics_lacus.gui.menus.MenuWindow.role" title="Link to this definition">¶</a></dt>
+<dd><p>AboutRole: macOS moves the line into the menu with the name of the program</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.Menus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.menus.</span></span><span class="sig-name descname"><span class="pre">Menus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">PySide6.QtWidgets.QMainWindow</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple[~troptics_lacus.gui.menus.MenuWindow</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...]</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(MenuWindow(menu='Help'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'About</span> <span class="pre">troptics-lacus'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'troptics_lacus.gui.menus.AboutWindow'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">PySide6.QtGui.QAction.MenuRole.AboutRole)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.menus.Menus" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Fills the menu bar of the main window: its actions, and the windows of <code class="docutils literal notranslate"><span class="pre">WINDOWS</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.Menus.menu">
+<span class="sig-name descname"><span class="pre">menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">PySide6.QtWidgets.QMenu</span></span></span><a class="headerlink" href="#troptics_lacus.gui.menus.Menus.menu" title="Link to this definition">¶</a></dt>
+<dd><p>The menu with this name; made at the first call, so the menus stand in the order they were asked for.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.Menus.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow" title="troptics_lacus.gui.menus.MenuWindow"><span class="pre">MenuWindow</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.menus.Menus.add" title="Link to this definition">¶</a></dt>
+<dd><p>Put the line of this window into its menu.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.Menus.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow" title="troptics_lacus.gui.menus.MenuWindow"><span class="pre">MenuWindow</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">PySide6.QtWidgets.QWidget</span></span></span><a class="headerlink" href="#troptics_lacus.gui.menus.Menus.open" title="Link to this definition">¶</a></dt>
+<dd><p>Show the window, in front of the others. The main window stays usable.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.menus.Menus.show_log_folder">
+<span class="sig-name descname"><span class="pre">show_log_folder</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.menus.Menus.show_log_folder" title="Link to this definition">¶</a></dt>
+<dd><p>Open the folder of the event log in the file manager, to send the log with a bug report.</p>
+</dd></dl>
+
+</dd></dl>
+
 <p id="module-troptics_lacus.gui.colors">Color maps and intensity scales of the images.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="troptics_lacus.gui.colors.colormap">
@@ -886,8 +969,8 @@ stored numbers would be drawn on other data.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="troptics_lacus.gui.colors.difference_map">
-<span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.colors.</span></span><span class="sig-name descname"><span class="pre">difference_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pyqtgraph.ColorMap</span></span></span><a class="headerlink" href="#troptics_lacus.gui.colors.difference_map" title="Link to this definition">¶</a></dt>
-<dd><p>Blue for negative, white for 0, red for positive.</p>
+<span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.colors.</span></span><span class="sig-name descname"><span class="pre">difference_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'blue</span> <span class="pre">white</span> <span class="pre">red'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pyqtgraph.ColorMap</span></span></span><a class="headerlink" href="#troptics_lacus.gui.colors.difference_map" title="Link to this definition">¶</a></dt>
+<dd><p>A color map of <code class="docutils literal notranslate"><span class="pre">DIFFERENCES</span></code>; its middle color stands for 0, the first for negative values.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -932,6 +1015,12 @@ stored numbers would be drawn on other data.</p>
 <dt class="sig sig-object py" id="troptics_lacus.gui.colorbar.ColorBar.show_scale">
 <span class="sig-name descname"><span class="pre">show_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ends</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pyqtgraph.ColorMap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">signed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.colorbar.ColorBar.show_scale" title="Link to this definition">¶</a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">signed</span></code>: a difference, where both ends stay equally far from 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.colorbar.ColorBar.wheelEvent">
+<span class="sig-name descname"><span class="pre">wheelEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ev</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.colorbar.ColorBar.wheelEvent" title="Link to this definition">¶</a></dt>
+<dd><p>Narrower or wider around the first color, or around 0 for a difference; no limit but the wheel.</p>
 </dd></dl>
 
 </dd></dl>
@@ -1227,6 +1316,7 @@ calibration under the pointer would change unnoticed while the page moves.</p>
 <li><a class="reference internal" href="#troptics_lacus.gui.viewer.Viewer.set_others"><code class="docutils literal notranslate"><span class="pre">Viewer.set_others()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.viewer.Viewer.set_step"><code class="docutils literal notranslate"><span class="pre">Viewer.set_step()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.viewer.Viewer.set_pixels"><code class="docutils literal notranslate"><span class="pre">Viewer.set_pixels()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.viewer.Viewer.set_colors"><code class="docutils literal notranslate"><span class="pre">Viewer.set_colors()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.viewer.Viewer.automatic_colors"><code class="docutils literal notranslate"><span class="pre">Viewer.automatic_colors()</span></code></a></li>
 </ul>
 </li>
@@ -1312,6 +1402,24 @@ calibration under the pointer would change unnoticed while the page moves.</p>
 <li><a class="reference internal" href="#troptics_lacus.gui.datasets.WorkspacePanel.show_items"><code class="docutils literal notranslate"><span class="pre">WorkspacePanel.show_items()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.AboutWindow"><code class="docutils literal notranslate"><span class="pre">AboutWindow</span></code></a><ul>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.AboutWindow.versions_text"><code class="docutils literal notranslate"><span class="pre">AboutWindow.versions_text()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow"><code class="docutils literal notranslate"><span class="pre">MenuWindow</span></code></a><ul>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow.menu"><code class="docutils literal notranslate"><span class="pre">MenuWindow.menu</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow.title"><code class="docutils literal notranslate"><span class="pre">MenuWindow.title</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow.make"><code class="docutils literal notranslate"><span class="pre">MenuWindow.make</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.MenuWindow.role"><code class="docutils literal notranslate"><span class="pre">MenuWindow.role</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.Menus"><code class="docutils literal notranslate"><span class="pre">Menus</span></code></a><ul>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.Menus.menu"><code class="docutils literal notranslate"><span class="pre">Menus.menu()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.Menus.add"><code class="docutils literal notranslate"><span class="pre">Menus.add()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.Menus.open"><code class="docutils literal notranslate"><span class="pre">Menus.open()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.menus.Menus.show_log_folder"><code class="docutils literal notranslate"><span class="pre">Menus.show_log_folder()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#troptics_lacus.gui.colors.colormap"><code class="docutils literal notranslate"><span class="pre">colormap()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.colors.difference_map"><code class="docutils literal notranslate"><span class="pre">difference_map()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.colors.limits"><code class="docutils literal notranslate"><span class="pre">limits()</span></code></a></li>
@@ -1321,6 +1429,7 @@ calibration under the pointer would change unnoticed while the page moves.</p>
 <li><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar.chosen"><code class="docutils literal notranslate"><span class="pre">ColorBar.chosen</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar.held"><code class="docutils literal notranslate"><span class="pre">ColorBar.held</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar.show_scale"><code class="docutils literal notranslate"><span class="pre">ColorBar.show_scale()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.colorbar.ColorBar.wheelEvent"><code class="docutils literal notranslate"><span class="pre">ColorBar.wheelEvent()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#troptics_lacus.gui.ranges.Range"><code class="docutils literal notranslate"><span class="pre">Range</span></code></a><ul>

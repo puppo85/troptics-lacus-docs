@@ -251,8 +251,14 @@ where it is weak, the signal is noise.</p></li>
 <li><p><strong>Show</strong>: <em>Signal</em>, or the <em>Pumped</em> and <em>Unpumped</em> spectra it was computed from.</p></li>
 <li><p><strong>Delay axis</strong>: <em>To scale</em>, or <em>One column per delay</em>, which widens the fine steps near time zero.</p></li>
 <li><p><strong>Scale</strong>: <em>Square root</em> and <em>Logarithmic</em> lift weak signals.</p></li>
-<li><p><strong>Color bar</strong>: drag its borders to choose the first and the last color; both stay equally far from 0.
-Double-click, or <strong>Reset view</strong>, for automatic colors.</p></li>
+<li><p><strong>Colors</strong>: the color map. For a signal: <em>Blue, white, red</em>; <em>Blue, black, red</em>, where weak signals stand out of
+the black; or <em>Rainbow</em>, with green for 0. The spectra of the probe have their own maps. The choice is remembered.</p></li>
+<li><p><strong>Color bar</strong>: drag its borders to choose the first and the last color; both stay equally far from 0. When the
+mouse lets go, the bar is drawn around the chosen range, so the next drag brings the borders closer still. The
+mouse wheel over the bar makes the range narrower or wider. Double-click, or <strong>Reset view</strong>, for automatic colors.</p></li>
+<li><p><strong>Menu bar</strong> (on macOS at the top of the screen): <em>File</em> and <em>View</em> hold what the toolbar and the panels do, with
+the usual keys. <em>Help</em> has the folder of the event log and <strong>About troptics-lacus</strong> with the versions to copy into
+a bug report; macOS shows <em>About</em> in the menu with the name of the program.</p></li>
 <li><p><strong>Read again</strong> reads the sweeps that were measured since, and keeps the chosen delay, pixels and colors.
 <strong>Live</strong> does so every 2 s; only new or longer sweep files are read, and nothing is drawn again without news.</p></li>
 <li><p><strong>Sweeps</strong> (left, behind <em>Scans</em>): one line per sweep with its number of delays, the mean probe intensity, the
@@ -319,6 +325,8 @@ with the colors of the data. A good choice leaves a residual that looks like noi
 of the detector, in the layer that the page <em>Data</em> shows (as measured, t0 corrected or rebuilt from components).
 Press <strong>Fit</strong>; no start values are needed, and a fit takes about a second.</p>
 <ul>
+<li><p><em>Layer</em>: the data that the trace is taken of, the same choice as <em>Layer</em> of the page <em>Data</em>: <em>As measured</em>,
+<em>t0 corrected</em> or the layer rebuilt from components. A layer that was not made yet is grey.</p></li>
 <li><p><em>Trace of … to …</em>: the range of the detector, the same as the blue one of the page <em>Data</em>.</p></li>
 <li><p><em>Model</em>: <em>Parallel decays</em> is a sum of exponential decays, each with its amplitude, and what stays (<em>long-lived</em>).
 <em>Sequential decays</em> is the model S1 → S2 → S3 of the 20k scripts: state 1 becomes state 2 with <em>tau 1</em>, state 2
@@ -337,11 +345,18 @@ fit, which should look like noise; on the right the table of results and the <st
 <em>Residual of the fit</em> shows what the whole fit leaves: a line there is an oscillation that the fit lacks.
 Before a fit it is the spectrum of the trace itself. <em>from … to …</em> chooses the delays; start after the rise and
 end where the delay steps get coarse, because uneven steps are interpolated (the plot then says so). <em>Window</em>:
-<em>Hann</em> gives wider lines without side lobes. The plot says how close two lines can be before they merge.</p></li>
+<em>Hann</em> gives wider lines without side lobes. <em>Logarithmic amplitude</em> makes its vertical axis logarithmic, to see
+weak lines beside a strong one. The plot says how close two lines can be before they merge.</p></li>
 <li><p><strong>Start values…</strong> gives a parameter a start value or limits, or holds it; <em>Guess</em> fills in what a fit finds.
 Each model keeps its own. <strong>Copy results</strong> puts the table on the clipboard, with the trace and model in words.</p></li>
 <li><p>The error of a value is one standard deviation, from the scatter of the points around the fit. Red text names
 what should not be trusted: a parameter at its limit or not determined by the points.</p></li>
+<li><p><strong>Too many decay times.</strong> One decay time more always fits a little better, also when it only follows the
+noise. So with 2 or more, the same model with one time less is fitted too, and the red text says when that
+describes the trace as well (by the criterion of Schwarz, BIC): then take fewer. Parallel decays with nearly
+equal times and huge amplitudes of opposite sign would cancel each other and fit any bend; the fit keeps each
+decay below 6 times the height of the trace and says when it gets there. A trace that rises and falls with
+similar times is better described by the <em>sequential</em> model.</p></li>
 <li><p>A fit belongs to its trace: another range, layer or scan removes it. The workspace keeps the last fit of each
 scan with its model, ranges and start values: it comes back when the scan is shown again, also from a saved
 workspace file.</p></li>
