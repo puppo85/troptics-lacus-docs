@@ -406,6 +406,13 @@ workspace…</strong> brings the scans back with their corrections and the scan 
 of the chosen sweeps of each scan, so it also opens on a computer without the raw data: such a scan is shown
 as it was saved, and its sweeps cannot be chosen again there. A calibration from <em>Other file…</em> is in the file
 too. Nothing is ever saved among the raw data.</p></li>
+<li><p><strong>File &gt; Save workspace as notebook…</strong> writes a Jupyter notebook beside the workspace file. Run from the top,
+it opens that file, draws each scan with its corrections (map, spectrum and kinetics in one figure) and makes
+the fits of the pages <em>Fit</em> and <em>Global fit</em> and the components of <em>SVD and PCA</em> again, with their figures. It
+calls the functions of this package with the settings that were chosen in the window, each written as a value
+that can be changed. The workspace is saved first if it has changes. Keep the two files together; the notebook
+needs the extra <code class="docutils literal notranslate"><span class="pre">notebook</span></code> (<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[gui,notebook]&quot;</span></code>: matplotlib and JupyterLab) and opens with
+<code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">lab</span> <span class="pre">name.ipynb</span></code>. See <em>In Python</em>.</p></li>
 <li><p><strong>Remove</strong> takes the selected scan out of the workspace, with its corrections; the raw data stay.</p></li>
 <li><p>Corrections that are in no file are asked for before the program closes or another workspace is opened. The
 line above the table shows the file and <em>(changed)</em>.</p></li>

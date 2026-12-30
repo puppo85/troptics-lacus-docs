@@ -321,8 +321,16 @@ its view and ticks. <code class="docutils literal notranslate"><span class="pre"
 
 <dl class="py method">
 <dt class="sig sig-object py" id="troptics_lacus.gui.window.MainWindow.save_workspace">
-<span class="sig-name descname"><span class="pre">save_workspace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.window.MainWindow.save_workspace" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">save_workspace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">then</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.window.MainWindow.save_workspace" title="Link to this definition">¶</a></dt>
 <dd><p>Write the scans and their corrections to the workspace file; ask for one the first time.</p>
+<p><code class="docutils literal notranslate"><span class="pre">then</span></code> is called once the file is written.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.window.MainWindow.save_notebook">
+<span class="sig-name descname"><span class="pre">save_notebook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.window.MainWindow.save_notebook" title="Link to this definition">¶</a></dt>
+<dd><p>Write a Jupyter notebook that opens the workspace file and makes its figures and fits again.</p>
+<p>The notebook reads the workspace file, so that is saved first when it is not up to date.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1293,6 +1301,7 @@ calibration under the pointer would change unnoticed while the page moves.</p>
 <li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.show_item"><code class="docutils literal notranslate"><span class="pre">MainWindow.show_item()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.remove_item"><code class="docutils literal notranslate"><span class="pre">MainWindow.remove_item()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.save_workspace"><code class="docutils literal notranslate"><span class="pre">MainWindow.save_workspace()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.save_notebook"><code class="docutils literal notranslate"><span class="pre">MainWindow.save_notebook()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.choose_workspace"><code class="docutils literal notranslate"><span class="pre">MainWindow.choose_workspace()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.window.MainWindow.open_workspace"><code class="docutils literal notranslate"><span class="pre">MainWindow.open_workspace()</span></code></a></li>
 </ul>
