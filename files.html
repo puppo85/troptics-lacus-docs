@@ -296,32 +296,38 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tracefit.py</span></code></p></td>
 <td><p>the fit of one trace in ps and THz: settings, result, table of results, spectrum of what oscillates</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">globalfit.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">multitrace.py</span></code></p></td>
+<td><p>the fit of one trace of each of several scans together, with parameters that all traces share or that each has for itself</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">globalfit.py</span></code></p></td>
 <td><p>the fit of all pixels together with shared decay times: DAS or EAS, concentrations, the fitted map</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">onenote.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">onenote.py</span></code></p></td>
 <td><p>entry on a OneNote page, Windows (from arpes-lacus, not yet in the window)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/window.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/window.py</span></code></p></td>
 <td><p>main window: list of scans, reading in the background</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/viewer.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/viewer.py</span></code></p></td>
 <td><p>the page with map, spectrum and kinetics</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/sweeps.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/sweeps.py</span></code></p></td>
 <td><p>the panel with one ticked line per sweep</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/outliers.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/outliers.py</span></code></p></td>
 <td><p>the window with the settings of the outlier detection and what they would leave out</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/timezero.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/timezero.py</span></code></p></td>
 <td><p>the window “Time zero” with the points that can be dragged</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/tracefit.py</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/tracefit.py</span></code></p></td>
 <td><p>the page “Fit”: model, trace, fit, residual, spectrum and table of results</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/globalfit.py</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/globalfit.py</span></code></p></td>
 <td><p>the page “Global fit”: model, spectra, concentrations, maps of fit and residual, and the layer made of the fit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gui/multitrace.py</span></code></p></td>
+<td><p>the page “Multitrace fit”: the scans that are ticked, what they share, their traces with the fits, and a parameter against the pump power</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gui/startvalues.py</span></code></p></td>
 <td><p>the window with start value, limits and “hold” of each parameter of a fit (from arpes-lacus)</p></td>
@@ -356,8 +362,10 @@
 <li><p>Load and look (done).</p></li>
 <li><p>Sweeps: choice of good ones, their drift, outliers; live reading; wavelength calibration and energy axis (done).</p></li>
 <li><p>Corrections that can be switched off: chirp (time zero along the detector, done); background before time zero.</p></li>
-<li><p>Fits of one trace with decays in parallel or in sequence and oscillations (done); global analysis of all
-wavelengths together (done; oscillations and a chirp inside the fit could follow); fits of spectra.</p></li>
+<li><p>Fits of one trace with decays in parallel or in sequence and oscillations (done); of the traces of several
+scans together with shared parameters (done; start values and held parameters, and the fit in the notebook of a
+workspace, could follow); global analysis of all wavelengths together (done; oscillations and a chirp inside
+the fit could follow); fits of spectra.</p></li>
 <li><p>SVD and PCA (done); Fourier analysis: spectrum of a trace (done, page <em>Fit</em>), of the whole map.</p></li>
 <li><p>Workspaces with several scans (done); export to HDF5 with full metadata, and for Glotaran and Optimus; logbook
 on OneDrive.</p></li>

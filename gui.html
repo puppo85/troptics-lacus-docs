@@ -827,6 +827,111 @@ stored numbers would be drawn on other data.</p>
 
 </dd></dl>
 
+<p id="module-troptics_lacus.gui.multitrace">The page “Multitrace fit”: the kinetics of several scans of the workspace fitted together.</p>
+<p>The same range of the detector is taken of every ticked scan. Each parameter of the model is shared by all traces
+or free for each of them, as the boxes “Shared” say.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.layers_of">
+<span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.multitrace.</span></span><span class="sig-name descname"><span class="pre">layers_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="api.html#troptics_lacus.workspace.Item" title="troptics_lacus.workspace.Item"><span class="pre">Item</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.layers_of" title="Link to this definition">¶</a></dt>
+<dd><p>The layers that a scan has: as measured, and what was made of it.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.Choice">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.multitrace.</span></span><span class="sig-name descname"><span class="pre">Choice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="api.html#troptics_lacus.workspace.Item" title="troptics_lacus.workspace.Item"><span class="pre">Item</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">ticked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'measured'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.Choice" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>One scan of the workspace on this page.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.Choice.ticked">
+<span class="sig-name descname"><span class="pre">ticked</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.Choice.ticked" title="Link to this definition">¶</a></dt>
+<dd><p>its trace is fitted with the others</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.Choice.layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'measured'</span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.Choice.layer" title="Link to this definition">¶</a></dt>
+<dd><p>the layer that its trace is taken of</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">troptics_lacus.gui.multitrace.</span></span><span class="sig-name descname"><span class="pre">MultiPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">QWidget</span></code></p>
+<p>Takes one trace of each ticked scan and fits them together, in the background.</p>
+<p><code class="docutils literal notranslate"><span class="pre">items</span></code> gives the scans of the workspace with their corrections as they are now. <code class="docutils literal notranslate"><span class="pre">state</span></code> and <code class="docutils literal notranslate"><span class="pre">restore</span></code>
+carry what was chosen and found, for the workspace file.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.fitted">
+<span class="sig-name descname"><span class="pre">fitted</span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.fitted" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.ticked">
+<span class="sig-name descname"><span class="pre">ticked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#troptics_lacus.gui.multitrace.Choice" title="troptics_lacus.gui.multitrace.Choice"><span class="pre">Choice</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.ticked" title="Link to this definition">¶</a></dt>
+<dd><p>The scans whose traces are fitted together, in the order of the workspace.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Take the scans of the workspace and the traces of the ticked ones again.</p>
+<p>A scan keeps its tick and layer while it stays in the workspace. A fit of other traces is dropped.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.take_band_of_data">
+<span class="sig-name descname"><span class="pre">take_band_of_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.take_band_of_data" title="Link to this definition">¶</a></dt>
+<dd><p>The range of the detector that the page “Data” marks in blue becomes the range of all traces.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="api.html#troptics_lacus.multitrace.MultiSettings" title="troptics_lacus.multitrace.MultiSettings"><span class="pre">MultiSettings</span></a></span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.settings" title="Link to this definition">¶</a></dt>
+<dd><p>What the controls say.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Take the traces of the ticked scans again and fit them together, in the background.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fit_view</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Draw the traces with their fits and residuals, the table and the plot of one parameter.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.plotted">
+<span class="sig-name descname"><span class="pre">plotted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.plotted" title="Link to this definition">¶</a></dt>
+<dd><p>(label of x, x, values, errors) of the chosen parameter, one point per trace; None without a fit.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.copy_results">
+<span class="sig-name descname"><span class="pre">copy_results</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.copy_results" title="Link to this definition">¶</a></dt>
+<dd><p>Put the table of results on the clipboard, with the traces and the model in words.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.state">
+<span class="sig-name descname"><span class="pre">state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.state" title="Link to this definition">¶</a></dt>
+<dd><p>Plain values of what was chosen and found here, for the workspace file; empty while no scan is ticked.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="troptics_lacus.gui.multitrace.MultiPage.restore">
+<span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#troptics_lacus.gui.multitrace.MultiPage.restore" title="Link to this definition">¶</a></dt>
+<dd><p>Show what <code class="docutils literal notranslate"><span class="pre">state</span></code> stored, for the scans of the workspace in their order; empty: start again.</p>
+<p>The ticks, the range and the fit come back if the detector axis is the one they were chosen on.</p>
+</dd></dl>
+
+</dd></dl>
+
 <p id="module-troptics_lacus.gui.startvalues">The window with the start value, the limits and “hold” of each parameter of a fit.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="troptics_lacus.gui.startvalues.to_number">
@@ -1395,6 +1500,26 @@ calibration under the pointer would change unnoticed while the page moves.</p>
 <li><a class="reference internal" href="#troptics_lacus.gui.globalfit.GlobalPage.copy_results"><code class="docutils literal notranslate"><span class="pre">GlobalPage.copy_results()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.globalfit.GlobalPage.state"><code class="docutils literal notranslate"><span class="pre">GlobalPage.state()</span></code></a></li>
 <li><a class="reference internal" href="#troptics_lacus.gui.globalfit.GlobalPage.restore"><code class="docutils literal notranslate"><span class="pre">GlobalPage.restore()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.layers_of"><code class="docutils literal notranslate"><span class="pre">layers_of()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.Choice"><code class="docutils literal notranslate"><span class="pre">Choice</span></code></a><ul>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.Choice.ticked"><code class="docutils literal notranslate"><span class="pre">Choice.ticked</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.Choice.layer"><code class="docutils literal notranslate"><span class="pre">Choice.layer</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage"><code class="docutils literal notranslate"><span class="pre">MultiPage</span></code></a><ul>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.fitted"><code class="docutils literal notranslate"><span class="pre">MultiPage.fitted</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.ticked"><code class="docutils literal notranslate"><span class="pre">MultiPage.ticked()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.refresh"><code class="docutils literal notranslate"><span class="pre">MultiPage.refresh()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.take_band_of_data"><code class="docutils literal notranslate"><span class="pre">MultiPage.take_band_of_data()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.settings"><code class="docutils literal notranslate"><span class="pre">MultiPage.settings()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.fit"><code class="docutils literal notranslate"><span class="pre">MultiPage.fit()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.draw"><code class="docutils literal notranslate"><span class="pre">MultiPage.draw()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.plotted"><code class="docutils literal notranslate"><span class="pre">MultiPage.plotted()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.copy_results"><code class="docutils literal notranslate"><span class="pre">MultiPage.copy_results()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.state"><code class="docutils literal notranslate"><span class="pre">MultiPage.state()</span></code></a></li>
+<li><a class="reference internal" href="#troptics_lacus.gui.multitrace.MultiPage.restore"><code class="docutils literal notranslate"><span class="pre">MultiPage.restore()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#troptics_lacus.gui.startvalues.to_number"><code class="docutils literal notranslate"><span class="pre">to_number()</span></code></a></li>

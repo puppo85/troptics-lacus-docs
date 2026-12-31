@@ -390,6 +390,38 @@ workspace keeps the fit and its layer with each scan, also in the workspace file
 current version needs Python 3.13 and brings pandas, numba and netCDF4 along. An export for Glotaran is planned.</p></li>
 </ul>
 </li>
+<li><p><strong>Multitrace fit</strong> (tab beside <em>Global fit</em>) fits one trace of each of several scans together, such as the
+scans of a fluence dependence. Each parameter is either <em>shared</em>, one value for all traces, or free, one value
+per trace. A shared value is found from all traces at once, so it is known better than from any one of them.</p>
+<ul>
+<li><p>The table on the left lists the scans of the workspace: open them first, from the panel <em>Scans</em>. Tick those
+that belong together. <em>Layer</em> chooses, for each scan, the data that its trace is taken of: <em>As measured</em>, <em>t0
+corrected</em> or a layer made of components or of a global fit, as far as the scan has them. <em>Layer of all…</em>
+gives every scan the same layer.</p></li>
+<li><p><em>Trace of … to …</em>: the range of the detector axis, the same for all scans, in the unit that the page <em>Data</em>
+shows (pixels, nm or eV). <strong>As on Data</strong> takes the blue range of the page <em>Data</em>. Each scan uses its own
+centre wavelength and calibration, so with a wavelength axis the same nm are taken of scans that were measured
+at another position of the grating. A scan whose detector does not reach the range is named in red.</p></li>
+<li><p><em>Model</em>, <em>Decay times</em>, <em>Oscillations</em>, <em>Rise</em> and <em>Fit from … to …</em> are those of the page <em>Fit</em>; all traces
+get the same model. A value typed in <em>Rise</em> holds the time resolution for all traces.</p></li>
+<li><p><em>Shared by all traces</em>: one box for each parameter that the fit searches: time zero, the rise, each decay
+time, frequency and damping of each oscillation. At first only the rise is shared, because the time resolution
+is the same for scans of one day. Amplitudes, what is long-lived and the offset always belong to their trace.</p></li>
+<li><p>Press <strong>Fit</strong>. Each trace is first fitted alone, so no start values are needed; then all are fitted together.
+All points count the same, whatever the height of their trace.</p></li>
+<li><p>Plots: the traces with their fits, each in the color of its box in the tables, and below data minus fit.
+<em>Normalised</em> draws each trace divided by its highest value, to compare the shapes. <em>Logarithmic after</em> as on
+the page <em>Fit</em>.</p></li>
+<li><p>The table on the right has one line per trace with every value and its error; the head of a column says when
+its parameter is shared. <em>Plotted</em> chooses the parameter that is drawn against the pump power, which the names
+of the scans tell (<code class="docutils literal notranslate"><span class="pre">Pu1p50mW</span></code>); against the number of the trace when they do not, or when all are the same.
+<strong>Copy results</strong> puts the table on the clipboard, one line per trace with the pump power.</p></li>
+<li><p>Red text names what should not be trusted: a parameter at its limit or not determined, or a decay whose
+amplitude is not different from 0 in one of the traces.</p></li>
+<li><p>A fit belongs to its traces: other scans, layers, sweeps or another range remove it. The workspace file keeps
+the ticks, the layers, the range, the model and the fit.</p></li>
+</ul>
+</li>
 <li><p><strong>Workspace</strong> (left, behind <em>Scans</em> and <em>Sweeps</em>): every scan that you open joins the workspace, one line each
 with the corrections that were made: the sweeps that are averaged, whether time zero is corrected, the centre
 wavelength. Each scan keeps its own corrections. Double-click a line to show that scan again: it comes back
